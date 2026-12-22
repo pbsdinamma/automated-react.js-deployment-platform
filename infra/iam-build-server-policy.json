@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListDeploymentOutputsPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::<AWS_S3_BUCKET>",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "__outputs/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadWriteDeploymentArtifactsAndPointer",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::<AWS_S3_BUCKET>/__outputs/*"
+    }
+  ]
+}

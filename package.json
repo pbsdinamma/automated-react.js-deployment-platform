@@ -1,0 +1,28 @@
+{
+  "name": "automated-react-deployment-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack automated React.js deployment platform (Vercel clone) monorepo",
+  "workspaces": [
+    "build-server",
+    "api-server",
+    "s3-reverse-proxy",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:builder-image": "docker build -t react-deploy-build-server:latest ./build-server",
+    "infra:up": "docker compose up -d",
+    "infra:up:local-s3": "docker compose --profile local-s3 up -d",
+    "infra:down": "docker compose down",
+    "prisma:generate": "npm run prisma:generate --workspace=api-server",
+    "prisma:migrate": "npm run prisma:migrate --workspace=api-server",
+    "dev:api": "npm run dev --workspace=api-server",
+    "dev:proxy": "npm run dev --workspace=s3-reverse-proxy",
+    "dev:frontend": "npm run dev --workspace=frontend"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

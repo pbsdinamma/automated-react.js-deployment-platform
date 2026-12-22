@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunBuildServerFargateTask",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:RunTask",
+        "ecs:DescribeTasks",
+        "ecs:StopTask"
+      ],
+      "Resource": [
+        "arn:aws:ecs:<AWS_REGION>:<AWS_ACCOUNT_ID>:task-definition/react-deploy-build-server:*",
+        "arn:aws:ecs:<AWS_REGION>:<AWS_ACCOUNT_ID>:task/<ECS_CLUSTER_NAME>/*"
+      ]
+    },
+    {
+      "Sid": "PassTaskRolesToEcs",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskExecutionRole",
+        "arn:aws:iam::<AWS_ACCOUNT_ID>:role/react-deploy-build-server-task-role"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ecs-tasks.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "UpdateLatestPointerForRollbacks",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::<AWS_S3_BUCKET>/__outputs/*/latest.json"
+    }
+  ]
+}

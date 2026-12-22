@@ -1,0 +1,47 @@
+{
+  "family": "react-deploy-build-server",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/react-deploy-build-server-task-role",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "containerDefinitions": [
+    {
+      "name": "builder-image",
+      "image": "<AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/react-deploy-build-server:latest",
+      "essential": true,
+      "environment": [
+        { "name": "AWS_REGION", "value": "<AWS_REGION>" },
+        { "name": "AWS_S3_BUCKET", "value": "<AWS_S3_BUCKET>" },
+        { "name": "KAFKA_BROKERS", "value": "<KAFKA_BROKER_HOST:PORT>" },
+        { "name": "KAFKA_TOPIC", "value": "container-logs" },
+        { "name": "KAFKA_SSL", "value": "true" },
+        { "name": "KAFKA_SASL_MECHANISM", "value": "scram-sha-256" }
+      ],
+      "secrets": [
+        {
+          "name": "KAFKA_SASL_USERNAME",
+          "valueFrom": "arn:aws:secretsmanager:<AWS_REGION>:<AWS_ACCOUNT_ID>:secret:react-deploy/kafka-username"
+        },
+        {
+          "name": "KAFKA_SASL_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:<AWS_REGION>:<AWS_ACCOUNT_ID>:secret:react-deploy/kafka-password"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/react-deploy-build-server",
+          "awslogs-region": "<AWS_REGION>",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
