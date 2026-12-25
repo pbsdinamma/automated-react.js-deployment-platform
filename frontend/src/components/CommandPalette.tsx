@@ -79,6 +79,8 @@ export function CommandPalette({
         <div className="border-b border-hairline flex items-center px-gutter-md">
           <input
             ref={inputRef}
+            id="command-palette-search"
+            name="search"
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -90,7 +92,7 @@ export function CommandPalette({
           </kbd>
         </div>
 
-        <div className="max-h-80 overflow-y-auto divide-y divide-hairline">
+        <div className="max-h-[26rem] overflow-y-auto divide-y divide-hairline">
           <div className="p-gutter-sm">
             <div className="px-gutter-sm py-gutter-xs font-label text-label-caps uppercase text-ink-muted">
               Navigation

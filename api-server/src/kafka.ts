@@ -121,12 +121,15 @@ export class LogsKafkaConsumer {
           const msgEpochMs = Number(message.timestamp);
           const date = Number.isFinite(msgEpochMs) && msgEpochMs > 0 ? new Date(msgEpochMs) : new Date();
           const timestamp = date.toISOString().slice(0, 19).replace("T", " ");
+          // Per-partition Kafka offset (+1 so legacy rows default to 0) preserves exact emission order within the same second.
+          const seq = (BigInt(message.offset) + 1n).toString();
 
           rowsToInsert.push({
             event_id: eventId,
             deployment_id: parsed.deploymentId,
             log: parsed.log,
             timestamp,
+            seq,
           });
 
           processedMessages.push({

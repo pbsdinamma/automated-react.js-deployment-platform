@@ -29,6 +29,7 @@ export function SettingsView({ theme, health, socketConnected, onSetTheme }: Set
           <div className="inline-flex rounded border border-hairline overflow-hidden">
             <button
               type="button"
+              aria-pressed={theme === "light"}
               onClick={() => onSetTheme("light")}
               className={`inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs font-label text-label-lg transition-state ${
                 theme === "light"
@@ -41,6 +42,7 @@ export function SettingsView({ theme, health, socketConnected, onSetTheme }: Set
             </button>
             <button
               type="button"
+              aria-pressed={theme === "dark"}
               onClick={() => onSetTheme("dark")}
               className={`inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs border-l border-hairline font-label text-label-lg transition-state ${
                 theme === "dark"

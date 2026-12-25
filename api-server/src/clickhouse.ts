@@ -6,6 +6,7 @@ export interface LogEventRow {
   deployment_id: string;
   log: string;
   timestamp: string;
+  seq?: string;
 }
 
 export function toClickHouseDateTime(date: Date): string {
@@ -34,11 +35,17 @@ export class ClickHouseService {
             event_id      UUID,
             deployment_id String,
             log           String,
-            timestamp     DateTime DEFAULT now()
+            timestamp     DateTime DEFAULT now(),
+            seq           UInt64 DEFAULT 0
         )
         ENGINE = MergeTree()
-        ORDER BY (deployment_id, timestamp, event_id)
+        ORDER BY (deployment_id, timestamp, seq, event_id)
       `,
+    });
+
+    // Upgrade existing deployments seamlessly without dropping historical logs.
+    await this.client.command({
+      query: `ALTER TABLE log_events ADD COLUMN IF NOT EXISTS seq UInt64 DEFAULT 0`,
     });
   }
 
@@ -59,7 +66,7 @@ export class ClickHouseService {
         SELECT event_id, deployment_id, log, timestamp
         FROM log_events
         WHERE deployment_id = {deploymentId:String}
-        ORDER BY timestamp ASC, event_id ASC
+        ORDER BY timestamp ASC, seq ASC, event_id ASC
       `,
       query_params: { deploymentId },
       format: "JSONEachRow",

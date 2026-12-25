@@ -66,15 +66,19 @@ export function DomainsView({
                   </td>
                   <td className="py-gutter-md pr-gutter-md">
                     <div className="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-ink">
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-gutter-xs hover:underline"
-                      >
-                        <span>{displayHost(project.url)}</span>
-                        <ExternalLinkIcon />
-                      </a>
+                      {project.activeDeploymentId ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-gutter-xs hover:underline"
+                        >
+                          <span>{displayHost(project.url)}</span>
+                          <ExternalLinkIcon />
+                        </a>
+                      ) : (
+                        <span className="text-ink-muted">{displayHost(project.url)}</span>
+                      )}
                       <button
                         type="button"
                         aria-label={`Copy ${project.url}`}

@@ -226,11 +226,23 @@ export function DeploymentDetailView({
               <span className="inline-flex items-center gap-gutter-xs text-terminal-muted">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    socketConnected ? "bg-status-green" : "bg-status-amber"
+                    isReady
+                      ? "bg-status-green"
+                      : isFailed
+                        ? "bg-status-red"
+                        : socketConnected
+                          ? "bg-status-green"
+                          : "bg-status-amber"
                   }`}
                   aria-hidden="true"
                 />
-                {socketConnected ? "live" : "reconnecting"}
+                {isReady
+                  ? "completed"
+                  : isFailed
+                    ? "failed"
+                    : socketConnected
+                      ? "live"
+                      : "reconnecting"}
               </span>
             </div>
 
@@ -285,7 +297,7 @@ export function DeploymentDetailView({
                   <span className="text-terminal-muted shrink-0 select-none">
                     {formatLogTimestamp(entry.timestamp)}
                   </span>
-                  <span className={`whitespace-pre-wrap break-words ${classifyLogTone(entry.log)}`}>
+                  <span className={`whitespace-pre ${classifyLogTone(entry.log)}`}>
                     {entry.log}
                   </span>
                 </div>

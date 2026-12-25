@@ -4,6 +4,7 @@
 
 /* Shipyard Editorial design tokens (Light & Dark) */
 :root {
+  color-scheme: light;
   --bg: #f6f5f1;
   --surface: #f6f5f1;
   --surface-low: #efece6;
@@ -17,6 +18,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg: #0e0e10;
   --surface: #0e0e10;
   --surface-low: #161619;

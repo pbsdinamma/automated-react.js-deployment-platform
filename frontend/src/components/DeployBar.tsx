@@ -73,6 +73,8 @@ export function DeployBar({ submitting, feedbackText, errorText, onDeploy }: Dep
             https://
           </span>
           <input
+            id="deploy-repo-url"
+            name="gitURL"
             type="text"
             value={repoInput}
             onChange={(e) => setRepoInput(e.target.value)}
@@ -85,6 +87,8 @@ export function DeployBar({ submitting, feedbackText, errorText, onDeploy }: Dep
 
         <label className="sm:w-44 border border-hairline rounded bg-canvas dark:bg-surface-low focus-within:ring-2 focus-within:ring-signal-orange focus-within:border-signal-orange">
           <input
+            id="deploy-project-slug"
+            name="slug"
             type="text"
             value={slugInput}
             onChange={(e) => setSlugInput(e.target.value)}
