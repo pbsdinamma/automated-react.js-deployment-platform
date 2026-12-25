@@ -136,7 +136,7 @@ npm run dev:frontend  # http://localhost:5173
 # 1. Create a project
 curl -X POST http://localhost:9000/project \
   -H "Content-Type: application/json" \
-  -d '{"gitURL":"https://github.com/vitejs/vite-react-starter.git","slug":"my-demo"}'
+  -d '{"gitURL":"https://github.com/SaltyAom/vite-react-starter.git","slug":"my-demo"}'
 
 # 2. Trigger a deployment (replace <PROJECT_UUID> with data.project.id)
 curl -X POST http://localhost:9000/deploy \
